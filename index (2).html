@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Anet ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050505;
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.container{
+text-align:center;
+z-index:10;
+padding:20px;
+max-width:700px;
+}
+
+.photo{
+width:230px;
+height:230px;
+object-fit:cover;
+border-radius:20px;
+border:3px solid #ff4d6d;
+box-shadow:0 0 30px #ff4d6d;
+margin-bottom:20px;
+transition:all .8s ease;
+animation:zoomPhoto 6s infinite alternate;
+}
+
+@keyframes zoomPhoto{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.08);
+}
+}
+
+.neon-name{
+color:#fff;
+font-size:38px;
+
+text-shadow:
+0 0 5px #ff4d6d,
+0 0 10px #ff4d6d,
+0 0 20px #ff4d6d,
+0 0 40px #ff4d6d;
+}
+
+.counter{
+color:white;
+margin:10px 0 15px;
+font-size:18px;
+}
+
+.typing{
+color:#ff7b9c;
+font-size:18px;
+min-height:140px;
+padding:0 10px;
+}
+
+.music-btn{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+font-size:16px;
+box-shadow:0 0 15px #ff4d6d;
+}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh) scale(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-100px) scale(1.5);
+opacity:0;
+}
+
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+}
+
+@keyframes twinkle{
+
+0%{
+opacity:.2;
+transform:scale(.8);
+}
+
+100%{
+opacity:1;
+transform:scale(1.4);
+}
+
+}
+
+.shooting-star{
+position:absolute;
+width:2px;
+height:80px;
+
+background:
+linear-gradient(
+transparent,
+white
+);
+
+transform:rotate(45deg);
+
+animation:shoot 2s linear;
+}
+
+@keyframes shoot{
+
+0%{
+opacity:1;
+transform:
+translate(0,0)
+rotate(45deg);
+}
+
+100%{
+opacity:0;
+transform:
+translate(-400px,400px)
+rotate(45deg);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img
+id="slideShow"
+class="photo"
+src="https://uploads.onecompiler.io/44r3npq28/44r3ngarr/WhatsApp%20Image%202026-06-02%20at%2013.56.22.jpeg">
+
+<h1 class="neon-name">❤️ Anet ❤️</h1>
+
+<div class="counter" id="counter"></div>
+
+<div class="typing" id="typing"></div>
+
+<button
+class="music-btn"
+onclick="playMusic()">
+
+🎵 Putar Musik
+
+</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://files.catbox.moe/x6rdjp.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+  // ======================
+// PESAN MENGETIK
+// ======================
+
+const text =
+"Terima kasih karena sudah hadir dan menjadi bagian dari hidupku. Kamu membawa banyak kebahagiaan yang mungkin tidak selalu bisa aku ungkapkan dengan kata-kata. Bersamamu, hari-hari terasa lebih berwarna dan setiap momen menjadi lebih berarti. Aku bersyukur bisa mengenalmu, berbagi cerita, dan tumbuh bersama. Semoga kita selalu saling menjaga, saling menguatkan, dan tetap berjalan berdampingan dalam setiap keadaan. Apa pun yang terjadi, aku akan selalu berusaha ada untukmu. Aku sayang kamu, lebih dari yang mungkin bisa dijelaskan oleh kata-kata. ❤️";
+
+let i = 0;
+
+function typingEffect(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML +=
+text.charAt(i);
+
+i++;
+
+setTimeout(
+typingEffect,
+35
+);
+
+}
+
+}
+
+typingEffect();
+
+// ======================
+// MUSIK
+// ======================
+
+function playMusic(){
+
+document.getElementById("music").play();
+
+}
+
+// ======================
+// HARI JADIAN
+// ======================
+
+const startDate =
+new Date("2024-11-30");
+
+const today =
+new Date();
+
+const diff =
+today - startDate;
+
+const days =
+Math.floor(
+diff / (1000*60*60*24)
+);
+
+document
+.getElementById("counter")
+.innerHTML =
+"💖 Bersama selama " +
+days +
+" hari";
+
+// ======================
+// HATI MELAYANG
+// ======================
+
+function createHeart(){
+
+const heart =
+document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = "❤️";
+
+heart.style.left =
+Math.random()*100+"vw";
+
+heart.style.fontSize =
+(Math.random()*30+20)+"px";
+
+document.body.appendChild(
+heart
+);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+}
+
+setInterval(
+createHeart,
+300
+);
+
+// ======================
+// BINTANG BERKEDIP
+// ======================
+
+function createStar(){
+
+const star =
+document.createElement("div");
+
+star.classList.add("star");
+
+const size =
+Math.random()*3+1;
+
+star.style.width =
+size+"px";
+
+star.style.height =
+size+"px";
+
+star.style.left =
+Math.random()*100+"vw";
+
+star.style.top =
+Math.random()*100+"vh";
+
+star.style.animation =
+`twinkle ${
+Math.random()*3+1
+}s infinite alternate`;
+
+document.body.appendChild(
+star
+);
+
+}
+
+for(let i=0;i<180;i++){
+
+createStar();
+
+}
+
+// ======================
+// BINTANG JATUH
+// ======================
+
+function shootingStar(){
+
+const star =
+document.createElement("div");
+
+star.classList.add(
+"shooting-star"
+);
+
+star.style.top =
+Math.random()*40+"vh";
+
+star.style.left =
+Math.random()*100+"vw";
+
+document.body.appendChild(
+star
+);
+
+setTimeout(()=>{
+
+star.remove();
+
+},2000);
+
+}
+
+setInterval(
+shootingStar,
+5000
+);
+
+// ======================
+// SLIDESHOW FOTO
+// ======================
+
+const photos = [
+
+"https://uploads.onecompiler.io/44r3npq28/44r3ngarr/WhatsApp%20Image%202026-06-02%20at%2013.56.22.jpeg",
+
+"https://uploads.onecompiler.io/44r3npq28/44r3ngarr/WhatsApp%20Image%202026-06-02%20at%2013.56.21%20(1).jpeg",
+
+"https://uploads.onecompiler.io/44r3npq28/44r3ngarr/WhatsApp%20Image%202026-06-02%20at%2013.56.21.jpeg",
+
+"https://uploads.onecompiler.io/44r3npq28/44r3ngarr/WhatsApp%20Image%202026-06-02%20at%2016.01.03.jpeg",
+
+"https://uploads.onecompiler.io/44r3npq28/44r3ngarr/WhatsApp%20Image%202026-06-02%20at%2016.01.04.jpeg",
+
+"https://uploads.onecompiler.io/44r3npq28/44r3ngarr/WhatsApp%20Image%202026-06-02%20at%2016.01.04%20(1).jpeg",
+
+"https://uploads.onecompiler.io/44r3npq28/44r3ngarr/WhatsApp%20Image%202026-06-02%20at%2016.01.04%20(2).jpeg"
+
+];
+
+let currentPhoto = 0;
+
+const slide =
+document.getElementById(
+"slideShow"
+);
+
+setInterval(()=>{
+
+slide.style.transform =
+"translateX(-80px)";
+
+slide.style.opacity =
+"0";
+
+setTimeout(()=>{
+
+currentPhoto =
+(currentPhoto + 1)
+% photos.length;
+
+slide.src =
+photos[currentPhoto];
+
+slide.style.transform =
+"translateX(80px)";
+
+setTimeout(()=>{
+
+slide.style.transform =
+"translateX(0)";
+
+slide.style.opacity =
+"1";
+
+},50);
+
+},400);
+
+},3000);
+
+</script>
+
+</body>
+</html>
